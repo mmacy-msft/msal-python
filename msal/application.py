@@ -20,7 +20,7 @@ from .authority import (
 from .mex import send_request as mex_send_request
 from .wstrust_request import send_request as wst_send_request
 from .wstrust_response import *
-from .token_cache import TokenCache, _get_username, _GRANT_TYPE_BROKER, _compute_ext_cache_key
+from .token_cache import TokenCache, SerializableTokenCache, _get_username, _GRANT_TYPE_BROKER, _compute_ext_cache_key
 import msal.telemetry
 from .region import _detect_region, _validate_region
 from .throttled_http_client import ThrottledHttpClient
@@ -447,7 +447,9 @@ class ClientApplication(object):
             on or off. This parameter default to true.
         :param TokenCache token_cache:
             Sets the token cache used by this ClientApplication instance.
-            By default, an in-memory cache will be created and used.
+            By default, a SerializableTokenCache will be created and used. It is
+            still in memory, but supports serialize()/deserialize(); pass your
+            own cache to override.
         :param http_client: (optional)
             Your implementation of abstract class HttpClient <msal.oauth2cli.http.http_client>
             Defaults to a requests session instance.
@@ -711,7 +713,7 @@ class ClientApplication(object):
                 raise
 
         self._decide_broker(allow_broker, enable_pii_log)
-        self.token_cache = token_cache or TokenCache()
+        self.token_cache = token_cache or SerializableTokenCache()
         self._region_configured = azure_region
         self._region_detected = None
         self.client, self._regional_client = self._build_client(
