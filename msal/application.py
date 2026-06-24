@@ -427,7 +427,7 @@ class ClientApplication(object):
         :param str authority:
             A URL that identifies a token authority. It should be of the format
             ``https://login.microsoftonline.com/your_tenant``
-            By default, we will use ``https://login.microsoftonline.com/common``
+            By default, we will use ``https://login.microsoftonline.com/organizations``
 
             *Changed in version 1.17*: you can also use predefined constant
             and a builder like this::
@@ -687,7 +687,7 @@ class ClientApplication(object):
             "/dstsv2"):  # dSTS authority's path always starts with "/dstsv2"
             oidc_authority = authority  # So we treat it as if an oidc_authority
         try:
-            authority_to_use = authority or "https://{}/common/".format(WORLD_WIDE)
+            authority_to_use = authority or "https://{}/organizations/".format(WORLD_WIDE)
             self.authority = Authority(
                 authority_to_use,
                 self.http_client,
