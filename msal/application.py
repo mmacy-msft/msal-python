@@ -2496,13 +2496,13 @@ class ConfidentialClientApplication(ClientApplication):  # server-side web app
     except that ``allow_broker`` parameter shall remain ``None``.
     """
 
-    def acquire_token_for_client(self, scope, claims_challenge=None, fmi_path=None, **kwargs):
+    def acquire_token_for_client(self, scopes, claims_challenge=None, fmi_path=None, **kwargs):
         """Acquires token for the current confidential client, not for an end user.
 
         Since MSAL Python 1.23, it will automatically look for token from cache,
         and only send request to Identity Provider when cache misses.
 
-        :param list[str] scope: (Required)
+        :param list[str] scopes: (Required)
             Scopes requested to access a protected API (a resource).
         :param claims_challenge:
             The claims_challenge parameter requests specific claims requested by the resource provider
@@ -2517,7 +2517,7 @@ class ConfidentialClientApplication(ClientApplication):  # server-side web app
             Example usage::
 
                 result = cca.acquire_token_for_client(
-                    scope=["api://resource/.default"],
+                    scopes=["api://resource/.default"],
                     fmi_path="SomeFmiPath/FmiCredentialPath",
                 )
         :return: A dict representing the json response from Microsoft Entra:
@@ -2536,7 +2536,7 @@ class ConfidentialClientApplication(ClientApplication):  # server-side web app
             kwargs["data"] = kwargs.get("data", {})
             kwargs["data"]["fmi_path"] = fmi_path
         return _clean_up(self._acquire_token_silent_with_error(
-            scope, None, claims_challenge=claims_challenge, **kwargs))
+            scopes, None, claims_challenge=claims_challenge, **kwargs))
 
     def _acquire_token_for_client(
         self,
